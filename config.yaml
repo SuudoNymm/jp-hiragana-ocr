@@ -1,0 +1,27 @@
+dataset:
+  path: "data/raw"
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+  image_size: 224
+  batch_size: 16
+  num_workers: 4
+  num_classes: 46
+model:
+  backbone: "efficientnet_b0"   # options: efficientnet_b0 | resnet18
+  pretrained: true
+  dropout: 0.4
+training:
+  stage1_epochs: 15
+  stage2_epochs: 30
+  stage1_lr: 1.0e-3
+  stage2_lr: 1.0e-4
+  weight_decay: 1.0e-2
+  label_smoothing: 0.1
+  scheduler: "cosine"           # options: cosine | step
+  early_stopping_patience: 7
+  seed: 42
+paths:
+  checkpoint_dir: "outputs/checkpoints"
+  plots_dir: "outputs/plots"
+  char_reference_images: "outputs/char_reference_images.json"
